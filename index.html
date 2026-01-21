@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homeschool Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header" id="appHeader" role="button" tabindex="0" aria-label="Go to overview">
+      <div class="title-block">
+        <h1 id="appTitle">Homeschool Tracker</h1>
+        <div class="subtitle">
+          <span id="childNameDisplay">Single child</span>
+          <span class="dot">-</span>
+          <span id="todayDateDisplay">Today</span>
+        </div>
+      </div>
+    </header>
+    <main class="screens">
+      <section id="screen-overview" class="screen screen-overview is-active">
+        <div class="overview-grid">
+          <div class="card status-card" style="--delay: 0ms">
+            <h2>Today's Status</h2>
+            <p class="status-line" id="todayStatusText">Today: Not started</p>
+          </div>
+          <div class="card attention-card" style="--delay: 80ms">
+            <h2>Needs Attention</h2>
+            <div id="needsAttentionEmpty" class="empty-state">Nothing needs attention today.</div>
+            <div id="needsAttentionGroups" class="attention-groups">
+              <div class="attention-group" id="rolledAttentionGroup">
+                <div class="attention-label">Rolled forward</div>
+                <div id="rolledAttentionList" class="attention-items"></div>
+              </div>
+              <div class="attention-group" id="plannedAttentionGroup">
+                <div class="attention-label">Planned today</div>
+                <div id="plannedAttentionList" class="attention-items"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card week-card" style="--delay: 160ms">
+            <h2>This Week at a Glance</h2>
+            <div class="glance">
+              <div class="glance-item">
+                <div class="glance-number" id="weekDaysLogged">0</div>
+                <div class="glance-label">Days logged</div>
+              </div>
+              <div class="glance-item">
+                <div class="glance-number" id="weekLessonsCompleted">0</div>
+                <div class="glance-label">Lessons completed</div>
+              </div>
+              <div class="glance-item">
+                <div class="glance-number" id="weekDaysComplete">0</div>
+                <div class="glance-label">Days fully completed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="screen-today" class="screen">
+        <div class="screen-header">
+          <h2>Today's Log</h2>
+          <div class="muted" id="todayLogDate"></div>
+        </div>
+        <div class="card">
+          <h3>Rolled-forward lessons</h3>
+          <div id="rolledList" class="lesson-list"></div>
+          <div id="rolledEmpty" class="empty-state">No rolled-forward lessons.</div>
+        </div>
+        <div class="card">
+          <h3>Planned lessons</h3>
+          <div class="add-row">
+            <select id="subjectSelect">
+              <option value="">Select subject</option>
+              <option value="Math">Math</option>
+              <option value="Science">Science</option>
+              <option value="Reading">Reading</option>
+              <option value="Writing">Writing</option>
+              <option value="History">History</option>
+              <option value="Other">Other</option>
+            </select>
+            <input id="plannedInput" type="text" placeholder="Add a lesson for today">
+            <button id="addPlannedBtn" type="button">Add</button>
+          </div>
+          <div id="plannedList" class="lesson-list"></div>
+          <div id="plannedEmpty" class="empty-state">No planned lessons yet.</div>
+        </div>
+        <div class="card">
+          <h3>Notes</h3>
+          <textarea id="notesInput" rows="4" placeholder="Optional notes for today"></textarea>
+        </div>
+      </section>
+      <section id="screen-history" class="screen">
+        <div class="screen-header">
+          <h2>History</h2>
+          <div class="muted">A calm record of what was logged.</div>
+        </div>
+        <div class="card">
+          <div id="historyList" class="history-list"></div>
+          <div id="historyEmpty" class="empty-state">No days logged yet.</div>
+        </div>
+        <div class="card" id="historyDetailCard">
+          <h3 id="historyDetailTitle">Day details</h3>
+          <div id="historyDetailStatus" class="status-line"></div>
+          <div id="historyDetailLessons" class="history-detail"></div>
+          <div id="historyDetailNotes" class="history-notes"></div>
+        </div>
+      </section>
+      <section id="screen-settings" class="screen">
+        <div class="screen-header">
+          <h2>Settings</h2>
+          <div class="muted">Local-only and private to this device.</div>
+        </div>
+        <div class="card">
+          <label for="childNameInput">Child name</label>
+          <input id="childNameInput" type="text" placeholder="Single child">
+        </div>
+        <div class="card">
+          <label for="schoolYearStartInput">School year start date</label>
+          <input id="schoolYearStartInput" type="date">
+        </div>
+        <div class="card">
+          <h3>Records & Exports</h3>
+          <label for="exportFormatSelect">Export format</label>
+          <select id="exportFormatSelect">
+            <option value="monthly-pdf">Monthly PDF (default)</option>
+            <option value="yearly-pdf">Yearly PDF</option>
+            <option value="json">JSON</option>
+            <option value="csv">CSV</option>
+          </select>
+          <label for="exportMonthInput">Select month (for monthly exports)</label>
+          <input id="exportMonthInput" type="month">
+          <button id="exportBtn" type="button">Export Records</button>
+        </div>
+        <div class="card danger">
+          <button id="resetDataBtn" type="button">Reset data</button>
+          <div class="muted">Clears all logs and settings after confirmation.</div>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Primary">
+      <button type="button" data-screen="today">Today</button>
+      <button type="button" data-screen="history">History</button>
+      <button type="button" data-screen="settings">Settings</button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

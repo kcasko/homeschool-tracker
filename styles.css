@@ -1,0 +1,400 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #f7f2ea;
+  --bg-accent: #efe3d1;
+  --card: rgba(255, 255, 255, 0.92);
+  --ink: #1e1914;
+  --muted: #6a5f53;
+  --accent: #2f6f4f;
+  --accent-soft: #d9eee2;
+  --danger: #a24a3a;
+  --shadow: 0 20px 40px rgba(30, 25, 20, 0.08);
+  --radius: 18px;
+  --nav-height: 64px;
+  --header-height: 92px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Work Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, var(--bg-accent), var(--bg));
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", "Times New Roman", serif;
+  margin: 0 0 8px;
+  letter-spacing: 0.2px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.app-header {
+  padding: 18px 20px 8px;
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.title-block h1 {
+  font-size: 1.4rem;
+}
+
+.subtitle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.dot {
+  font-weight: 600;
+}
+
+.screens {
+  flex: 1;
+  padding: 0 18px calc(var(--nav-height) + 16px);
+}
+
+.screen {
+  display: none;
+  min-height: 100%;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+.screen-overview {
+  overflow: hidden;
+}
+
+.overview-grid {
+  display: grid;
+  gap: 12px;
+  height: 100%;
+  grid-template-rows: 0.8fr 1.1fr 1fr;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.card label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.card label:first-of-type {
+  margin-top: 0;
+}
+
+.card select,
+.card input[type="text"],
+.card input[type="date"],
+.card input[type="month"] {
+  margin-bottom: 8px;
+}
+
+.card button {
+  margin-top: 12px;
+}
+
+.status-line {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.attention-groups {
+  display: grid;
+  gap: 10px;
+}
+
+.attention-label {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.attention-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attention-item {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glance {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.glance-number {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.glance-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 2px 10px;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 25, 20, 0.08);
+}
+
+.lesson-item input {
+  accent-color: var(--accent);
+  transform: scale(1.1);
+}
+
+.lesson-item.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 25, 20, 0.15);
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: "Work Sans", "Segoe UI", sans-serif;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:focus {
+  outline: 2px solid rgba(47, 111, 79, 0.4);
+  outline-offset: 2px;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.lesson-item span {
+  flex: 1;
+}
+
+.lesson-item button {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  background: var(--danger);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  background: rgba(247, 242, 234, 0.96);
+  border-top: 1px solid rgba(30, 25, 20, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.bottom-nav button {
+  flex: 1;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 14px;
+  border: 1px solid rgba(30, 25, 20, 0.08);
+  font-weight: 600;
+}
+
+.bottom-nav button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 25, 20, 0.08);
+  background: #fff;
+}
+
+.history-item button {
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  border: none;
+  font-size: 1rem;
+}
+
+.history-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.history-detail {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.history-notes {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.add-row select,
+.add-row input {
+  border-radius: 12px;
+  border: 1px solid rgba(30, 25, 20, 0.15);
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: "Work Sans", "Segoe UI", sans-serif;
+}
+
+.add-row select {
+  flex: 0 0 auto;
+  width: 160px;
+}
+
+.add-row input {
+  flex: 1;
+  min-width: 120px;
+}
+
+.add-row input:focus,
+.add-row select:focus {
+  outline: 2px solid rgba(47, 111, 79, 0.4);
+  outline-offset: 2px;
+}
+
+.screen.is-active .card {
+  animation: fadeUp 0.6s ease both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-active .card {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  #app {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
